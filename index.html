@@ -365,7 +365,7 @@ main{position:relative;z-index:1}
   </div>
 </div>
 <nav class="menu" id="menu" data-lenis-prevent aria-label="Меню">
-  <a class="big" href="#works"><span><span data-i18n="nWorks">Работы</span><em>08</em></span></a>
+  <a class="big" href="#works"><span><span data-i18n="nWorks">Работы</span><em>09</em></span></a>
   <a class="big" href="#about"><span data-i18n="nAbout">Обо мне</span></a>
   <a class="big" href="#services"><span data-i18n="nSvc">Услуги</span></a>
   <a class="big" href="#contact"><span><i data-i18n="contact">Контакт</i></span></a>
@@ -400,6 +400,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 /* ---------- content ---------- */
 const PROJECTS=[
+  {t:"Tissot RockWatch",d:tr("Скролл-фильм: часы из гранита падают с Альп в ледяную реку","Scroll film: a granite watch falls from the Alps into an icy river"),k:"orb",tag:tr("Лендинг · концепт","Landing · concept"),y:"2026",m:"T",url:"https://tissot.hengerweb.com/",shot:"/shots/tissot.webp"},
   {t:"Respawn",d:tr("Лендинг PS5-клуба: зоны, игры, прайс и онлайн-бронь","PS5 club landing: zones, games, pricing and online booking"),k:"orb",tag:tr("Лендинг · концепт","Landing · concept"),y:"2026",m:"R",url:"https://respawn.hengerweb.com/",shot:"/shots/ps5-club.webp"},
   {t:"Apex Karting",d:tr("Картинг-центр: заезды, таблица рекордов, бронь трека","Karting centre: sessions, leaderboard, track booking"),k:"stripes",tag:tr("Лендинг · концепт","Landing · concept"),y:"2026",m:"A",url:"https://apex.hengerweb.com/",shot:"/shots/karting.webp"},
   {t:"Brightwell Dental",d:tr("Стоматология: услуги, команда, запись на приём","Dental clinic: services, team, appointment booking"),k:"rings",tag:tr("Лендинг · концепт","Landing · concept"),y:"2026",m:"B",url:"https://brightwell.hengerweb.com/",shot:"/shots/dental.webp"},
@@ -410,6 +411,8 @@ const PROJECTS=[
   {t:"TG Automation",d:tr("Telegram-автоматизация с LLM: нейрокомменты, автоответы, админка","Telegram automation with LLM: AI comments, auto-replies, admin panel"),k:"grid",tag:tr("Софт · FastAPI + Telethon","Software · FastAPI + Telethon"),y:"2026",m:"T",tg:{name:tr("Панель управления","Control panel"),msgs:[["bot",tr("Сессии: 5 активны · прокси ок","Sessions: 5 active · proxies OK")],["bot",tr("Нейрокомментинг: включён","AI commenting: on")],["bot",tr("LLM-автоответчик: включён","LLM auto-replies: on")]],btn:tr("Открыть админку","Open admin")}},
 ];
 const CASES=[
+  tr({task:"Показать, как премиальный часовой бренд может рассказывать о модели не карточкой товара, а коротким фильмом, которым управляет скролл.",done:["Видео-фильм RockWatch прокручивается вместе со страницей: Альпы, падение, река, лёд","Высотомер в углу меняется по мере падения часов","История бренда и три блока про материал, воду и герметичность","Каталог линейки с ценами","Свой проект на TypeScript, собран и задеплоен на поддомен"],stack:"TypeScript · Vite · HTML5 Video",res:"Страница смотрится как рекламный ролик бренда: её листают как фильм, а не как магазин."},
+     {task:"Show how a premium watch brand could present a model not as a product card but as a short film driven by scroll.",done:["The RockWatch film scrubs with the page: the Alps, the fall, the river, the ice","An altimeter in the corner counts down as the watch falls","Brand story plus three blocks on the material, the water and the sealing","Catalogue of the line with prices","A TypeScript project of its own, built and deployed to a subdomain"],stack:"TypeScript · Vite · HTML5 Video",res:"The page plays like a brand commercial: you scroll it like a film, not a shop."}),
   tr({task:"Показать, как может выглядеть сайт PS5-клуба, где гость за минуту выбирает зону и бронирует вечер.",done:["Первый экран с живым статусом — сколько зон свободно прямо сейчас","Карточки зон и бегущая строка с играми, которые есть в клубе","Вечерние пакеты с понятными ценами","Форма брони: зона, время, контакты — без звонков","Ответы на частые вопросы перед первым визитом"],stack:"HTML · CSS · JavaScript",res:"Готовая основа под реальный клуб: меняются название, фото и цены — и сайт можно запускать."},
      {task:"Show what a PS5 club website could look like, where a guest picks a zone and books an evening in a minute.",done:["Hero with a live status — how many zones are free right now","Zone cards and a ticker with the games on offer","Evening packages with clear prices","Booking form: zone, time, contacts — no phone calls","Answers to the usual first-visit questions"],stack:"HTML · CSS · JavaScript",res:"A ready base for a real club: swap the name, photos and prices and it's ready to launch."}),
   tr({task:"Сделать сайт картинг-центра, после которого хочется сразу поехать кататься.",done:["Заставка с загрузкой и огромным «RACE TONIGHT» на первом экране","Таймер до следующего заезда","Виды заездов и описание трассы","Таблица лучших кругов недели","Бронь места на старте и FAQ"],stack:"HTML · CSS · JavaScript",res:"Агрессивный спортивный стиль, который выделяет бизнес среди скучных сайтов конкурентов."},

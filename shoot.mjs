@@ -23,6 +23,7 @@ await cp(path.join(root, "index.html"), path.join(dist, "index.html"));
 
 const local = (slug) => pathToFileURL(path.join(root, "landings", slug, "index.html")).href + "?shot=1";
 const TARGETS = [
+  ["tissot", "https://tissot.hengerweb.com/"],
   ["ps5-club", local("ps5-club")],
   ["karting", local("karting")],
   ["dental", local("dental")],
@@ -47,7 +48,7 @@ for (const [name, url] of TARGETS) {
   const page = await browser.newPage();
   try {
     await page.setViewport({ width: 1440, height: 945, deviceScaleFactor: 1 });
-    await page.goto(url, { waitUntil: "networkidle2", timeout: 45000 });
+    await page.goto(url, { waitUntil: url.startsWith("http") ? "load" : "networkidle2", timeout: 45000 });
     await new Promise((r) => setTimeout(r, 5000)); // let intro loaders and reveal animations finish
     await page.screenshot({ path: path.join(dist, "shots", name + ".webp"), type: "webp", quality: 82 });
     console.log("[shots] ok", name);
