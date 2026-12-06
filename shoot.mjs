@@ -20,6 +20,7 @@ if (process.env.LANDING) {
   process.exit(0);
 }
 await cp(path.join(root, "index.html"), path.join(dist, "index.html"));
+await cp(path.join(root, "img"), path.join(dist, "img"), { recursive: true });
 
 const local = (slug) => pathToFileURL(path.join(root, "landings", slug, "index.html")).href + "?shot=1";
 const TARGETS = [

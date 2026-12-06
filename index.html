@@ -146,6 +146,12 @@ main{position:relative;z-index:1}
 .win .bar i{width:8px;height:8px;border-radius:50%;background:#d0d0d6}
 .win .bar i:first-child{background:#ff6159}.win .bar i:nth-child(2){background:#ffbd2e}.win .bar i:nth-child(3){background:#28c941}
 .win .bar span{flex:1;margin-left:8px;padding:2px 10px;border-radius:6px;background:#fff;color:#55555c;font:500 10px/1.4 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pic{position:absolute;left:50%;top:calc(50% + 14px);transform:translate(-50%,-50%);transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.card:hover .pic{transform:translate(-50%,calc(-50% - 8px))}
+.pic.phone{height:calc(100% - 92px);aspect-ratio:534/877;border-radius:26px;overflow:hidden;border:5px solid #0b0b14;box-shadow:0 30px 60px -18px #000d,0 0 0 1px #ffffff24}
+.pic.tall{height:calc(100% - 92px);aspect-ratio:501/620;max-width:calc(100% - 36px);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -18px #000d,0 0 0 1px #ffffff20}
+.pic.wide{width:calc(100% - 36px);max-height:calc(100% - 92px);aspect-ratio:1140/524;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -18px #000d,0 0 0 1px #ffffff20}
 .win img{display:block;width:100%;height:calc(100% - 26px);object-fit:cover;object-position:top;background:#f4f4f6}
 .art.has-shot>b{display:none}
 .art.noshot .win{display:none}.art.noshot>b{display:block}
@@ -406,9 +412,9 @@ const PROJECTS=[
   {t:"Brightwell Dental",d:tr("Стоматология: услуги, команда, запись на приём","Dental clinic: services, team, appointment booking"),k:"rings",tag:tr("Лендинг · концепт","Landing · concept"),y:"2026",m:"B",url:"https://brightwell.hengerweb.com/",shot:"/shots/dental.webp"},
   {t:"Ironclad Barber",d:tr("Барбершоп: услуги, мастера, онлайн-запись","Barbershop: services, barbers, online booking"),k:"grid",tag:tr("Лендинг · концепт","Landing · concept"),y:"2026",m:"I",url:"https://ironclad.hengerweb.com/",shot:"/shots/barber.webp"},
   {t:"Meridian Coffee",d:tr("Обжарщик кофе: интро-анимация, каталог, сборка бокса","Coffee roaster: intro animation, catalogue, build-a-box"),k:"dots",tag:tr("Лендинг · концепт","Landing · concept"),y:"2026",m:"M",url:"https://meridian.hengerweb.com/",shot:"/shots/coffee.webp"},
-  {t:"WinCase",d:tr("Казино-mini-app в Telegram на TON и Stars","Casino mini-app in Telegram on TON and Stars"),k:"orb",tag:tr("Казино","Casino"),y:"2026",m:"W",tg:{name:"WinCase",msgs:[["bot",tr("🎁 Новые кейсы уже в приложении","🎁 New cases are live in the app")],["bot",tr("Пополнение через TON и Telegram Stars","Top up with TON and Telegram Stars")]],btn:tr("Открыть приложение","Open app")}},
-  {t:"Lead Hunter",d:tr("Юзербот, который ловит заказы в TG-чатах","Userbot that catches job posts in Telegram chats"),k:"dots",tag:tr("Бот","Bot"),y:"2026",m:"L",tg:{name:"Lead Hunter",msgs:[["bot",tr("🔔 Новый заказ · чат «Фриланс IT»","🔔 New lead · “Freelance IT” chat")],["bot",tr("«Нужен лендинг на Next.js, сроки — неделя»","“Need a Next.js landing page, one-week deadline”")],["me","/list_chats"]],btn:tr("Открыть сообщение","Open message")}},
-  {t:"TG Automation",d:tr("Telegram-автоматизация с LLM: нейрокомменты, автоответы, админка","Telegram automation with LLM: AI comments, auto-replies, admin panel"),k:"grid",tag:tr("Софт · FastAPI + Telethon","Software · FastAPI + Telethon"),y:"2026",m:"T",tg:{name:tr("Панель управления","Control panel"),msgs:[["bot",tr("Сессии: 5 активны · прокси ок","Sessions: 5 active · proxies OK")],["bot",tr("Нейрокомментинг: включён","AI commenting: on")],["bot",tr("LLM-автоответчик: включён","LLM auto-replies: on")]],btn:tr("Открыть админку","Open admin")}},
+  {t:"WinCase",pic:{src:"/img/wincase.webp",k:"phone"},d:tr("Казино-mini-app в Telegram на TON и Stars","Casino mini-app in Telegram on TON and Stars"),k:"orb",tag:tr("Казино","Casino"),y:"2026",m:"W"},
+  {t:"Lead Hunter",pic:{src:"/img/leadhunter.webp",k:"tall"},d:tr("Юзербот, который ловит заказы в TG-чатах","Userbot that catches job posts in Telegram chats"),k:"dots",tag:tr("Бот","Bot"),y:"2026",m:"L"},
+  {t:"TG Automation",pic:{src:"/img/tg-automation.webp",k:"wide"},d:tr("Telegram-автоматизация с LLM: нейрокомменты, автоответы, админка","Telegram automation with LLM: AI comments, auto-replies, admin panel"),k:"grid",tag:tr("Софт · FastAPI + Telethon","Software · FastAPI + Telethon"),y:"2026",m:"T"},
 ];
 const CASES=[
   tr({task:"Показать, как премиальный часовой бренд может рассказывать о модели не карточкой товара, а коротким фильмом, которым управляет скролл.",done:["Видео-фильм RockWatch прокручивается вместе со страницей: Альпы, падение, река, лёд","Высотомер в углу меняется по мере падения часов","История бренда и три блока про материал, воду и герметичность","Каталог линейки с ценами","Свой проект на TypeScript, собран и задеплоен на поддомен"],stack:"TypeScript · Vite · HTML5 Video",res:"Страница смотрится как рекламный ролик бренда: её листают как фильм, а не как магазин."},
@@ -439,11 +445,12 @@ const SERVICES=[
   [tr("Хостинг и поддержка","Hosting and support"),tr("VPS, Docker, деплой, мониторинг и правки после запуска.","VPS, Docker, deployment, monitoring and post-launch changes.")],
 ];
 const host=u=>u.startsWith("/")?"hengerweb.vercel.app"+u.replace(/\/$/,""):u.replace(/^https?:\/\//,"").replace(/\/$/,"");
-const visual=(p,i)=>p.shot?`<div class="win"><div class="bar"><i></i><i></i><i></i><span>${esc(host(p.url))}</span></div><img src="${esc(p.shot)}" alt="${tr("Скриншот","Screenshot")}: ${esc(p.t)}" loading="lazy" decoding="async" onerror="this.closest('.art').classList.add('noshot')"></div><b>${esc(p.m)}</b>`
+const visual=(p,i)=>p.pic?`<div class="pic ${esc(p.pic.k)}"><img src="${esc(p.pic.src)}" alt="${tr("Скриншот","Screenshot")}: ${esc(p.t)}" loading="lazy" decoding="async"></div>`
+  :p.shot?`<div class="win"><div class="bar"><i></i><i></i><i></i><span>${esc(host(p.url))}</span></div><img src="${esc(p.shot)}" alt="${tr("Скриншот","Screenshot")}: ${esc(p.t)}" loading="lazy" decoding="async" onerror="this.closest('.art').classList.add('noshot')"></div><b>${esc(p.m)}</b>`
   :p.tg?`<div class="tgm"><div class="tgh"><span class="av">${esc(p.m)}</span><div><strong>${esc(p.tg.name)}</strong><small>${tr("бот","bot")}</small></div></div><div class="tgb">${p.tg.msgs.map(m=>`<p class="${m[0]==="me"?"me":""}">${esc(m[1])}</p>`).join("")}<span class="tbtn">${esc(p.tg.btn)}</span></div></div>`
   :`<b>${esc(p.m)}</b>`;
 $("#track").innerHTML=PROJECTS.map((p,i)=>`<article class="card"><a href="#case" data-i="${i}" aria-label="${tr("Открыть кейс","Open case")} ${esc(p.t)}" data-hover>
-  <div class="art k-${esc(p.k)}${p.shot?" has-shot":""}${p.tg?" has-tg":""}"><span class="tag cap">${esc(p.tag)}</span><em>${String(i+1).padStart(2,"0")}</em>${visual(p,i)}</div>
+  <div class="art k-${esc(p.k)}${p.shot?" has-shot":""}${p.tg?" has-tg":""}${p.pic?" has-pic":""}"><span class="tag cap">${esc(p.tag)}</span><em>${String(i+1).padStart(2,"0")}</em>${visual(p,i)}</div>
   <div class="meta"><div><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></div><span class="cap">${esc(p.y)}</span></div></a></article>`).join("");
 $("#tot").textContent=String(PROJECTS.length).padStart(2,"0");
 $("#chips").innerHTML=STACK.map(s=>`<span>${esc(s)}</span>`).join("");
@@ -735,7 +742,7 @@ let vel=0;
 /* case overlay */
 const cs=$("#case"),cArt=$("#cArt");let csOpen=false,csIdx=0,csFrom=null;
 function fillCase(i){const p=PROJECTS[i];csIdx=i;
-  cArt.className="art k-"+p.k+(p.shot?" has-shot":"")+(p.tg?" has-tg":"");cArt.innerHTML=`<span class="tag cap">${esc(p.tag)}</span><em>${String(i+1).padStart(2,"0")}</em>${visual(p,i)}`;
+  cArt.className="art k-"+p.k+(p.shot?" has-shot":"")+(p.tg?" has-tg":"")+(p.pic?" has-pic":"");cArt.innerHTML=`<span class="tag cap">${esc(p.tag)}</span><em>${String(i+1).padStart(2,"0")}</em>${visual(p,i)}`;
   const go=$("#cGo");if(p.url){go.href=p.url;go.style.display=""}else go.style.display="none";
   $("#cTag").textContent=`${String(i+1).padStart(2,"0")} / ${String(PROJECTS.length).padStart(2,"0")} — ${p.tag}, ${p.y}`;
   $("#cTitle").textContent=p.t;$("#cDesc").textContent=p.d;
